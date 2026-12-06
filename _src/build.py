@@ -42,6 +42,10 @@ def related_html(slug):
 def page(slug, title, h1_title, desc, body, faqs=None, app_name=None, extra_schema=None):
     url=f'{SITE}/{slug}/' if slug else SITE+'/'
     if slug and '<footer>' in body: body=body.replace('<footer>',related_html(slug)+'<footer>',1)
+    if slug and LAST_GEAR and '<section class="calc"' in body:
+        i=body.index('<section class="calc"'); j=body.index('</section>',i)+len('</section>')
+        body=body[:j]+'\n'+top_pick_html()+body[j:]
+    LAST_GEAR.clear()
     graph=[]
     if app_name:
         graph.append({"@type":"WebApplication","name":app_name,"url":url,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":desc,"isPartOf":{"@type":"WebSite","name":"Back Forty Tools","url":SITE+'/'}})
@@ -155,17 +159,39 @@ def icon_for(name):
         if k in n: return ICONS[v]
     return ICONS['tool']
 
+LAST_GEAR=[]
+def clean_query(u):
+    q=_up.unquote_plus(u.split('k=')[-1].split('&')[0]) if 'amazon.com' in u else _up.unquote(u.split('/search/')[-1])
+    return ' '.join(q.split())
+def buy_url(u):
+    return 'https://www.amazon.com/s?k='+_up.quote_plus(clean_query(u))+'&tag='+AMZ_TAG
+
 def gear(title, intro, items):
-    lis='\n'.join(f'<li><div class="ico" aria-hidden="true"><svg viewBox="0 0 32 32">{icon_for(n)}</svg></div><strong>{n}</strong><span>{d}</span><a class="buy" href="{affiliate(u)}" rel="sponsored nofollow" target="_blank">See it on Amazon →</a></li>' for n,d,u,cta in items)
-    return f'''<section class="gear" aria-label="Recommended gear">
+    LAST_GEAR[:]=items
+    cards=[]
+    for i,(n,d,u,cta) in enumerate(items):
+        badge='<div class="badge">Our top pick</div>' if i==0 else ''
+        cards.append(f'<li class="prod{" top" if i==0 else ""}"><a class="art" href="{buy_url(u)}" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32">{icon_for(n)}</svg></a>{badge}<strong>{n}</strong><span>{d}</span><a class="buy" href="{buy_url(u)}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>')
+    lis='\n'.join(cards)
+    return f'''<section class="gear" id="gear" aria-label="Recommended gear">
   <div class="eyebrow">Recommended gear</div>
   <h2>{title}</h2>
   <p>{intro}</p>
   <ul>
 {lis}
   </ul>
-  <p class="disc">As an Amazon Associate, Back Forty Tools earns from qualifying purchases. Links above are affiliate links; buying through them costs you nothing extra and keeps the calculators free.</p>
+  <p class="disc">As an Amazon Associate, Back Forty Tools earns from qualifying purchases. Buying through these links costs you nothing extra and keeps the calculators free.</p>
 </section>'''
+
+def top_pick_html():
+    if not LAST_GEAR: return ''
+    n,d,u,cta=LAST_GEAR[0]
+    return f'''<aside class="toppick" aria-label="Recommended next step">
+  <div class="tp-art" aria-hidden="true"><svg viewBox="0 0 32 32">{icon_for(n)}</svg></div>
+  <div class="tp-txt"><div class="lbl">Next step for this job</div><strong>{n}</strong><span>{d}</span></div>
+  <div class="tp-cta"><a class="buy" href="{buy_url(u)}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a><a class="more" href="#gear">See all {len(LAST_GEAR)} picks ↓</a></div>
+</aside>
+'''
 
 if __name__=='__main__':
     import importlib.util, glob

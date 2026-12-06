@@ -32,15 +32,16 @@
   --gearbg:#efe4cf;      /* feed-sack tan */
   --buy:#c8731d;         /* saddle orange */
   --buy-ink:#fff8e8;
+  --hero-sky:#e9efe2;--hero-sky2:#f4ead2;--hero-ink:#1f2a1c;--hero-sun:#e7b24a;--hill1:#8fae6b;--hill2:#2f5d3a;--barn:#9b3a26;--barn-door:#5a2316;--bale:#d9b25c;--fence:#6d5130;
   --display:"Bitter",Georgia,"Times New Roman",serif;
   --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#1c1915;--surface:#262119;--fg:#efe7d8;--muted:#b3a68f;--line:#443b2e;
-  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;color-scheme:dark}}
+  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;--hero-sky:#1d2a2a;--hero-sky2:#2a2618;--hero-ink:#efe7d8;--hero-sun:#e8c46a;--hill1:#3c5a33;--hill2:#22402a;--barn:#8a3a28;--barn-door:#3e1a10;--bale:#b08a3e;--fence:#8a6b45;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c1915;--surface:#262119;--fg:#efe7d8;--muted:#b3a68f;--line:#443b2e;
-  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;color-scheme:dark}
+  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;--hero-sky:#1d2a2a;--hero-sky2:#2a2618;--hero-ink:#efe7d8;--hero-sun:#e8c46a;--hill1:#3c5a33;--hill2:#22402a;--barn:#8a3a28;--barn-door:#3e1a10;--bale:#b08a3e;--fence:#8a6b45;color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -69,7 +70,7 @@ fieldset{border:0;padding:0;margin:0;display:contents}
 .tag{background:var(--tag);color:var(--tag-ink);padding:18px 20px;position:relative}
 .tag::before{content:"";position:absolute;top:10px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--tag-ink);opacity:.6}
 .tag .lbl{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;opacity:.85}
-.tag .big{font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tag .big{font-family:var(--display);font-size:clamp(2.4rem,7vw,3.4rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .tag .sub{font-size:.95rem;opacity:.9}
 .rows{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);row-gap:8px;column-gap:16px;font-variant-numeric:tabular-nums;padding:4px 2px}
 .rows dt{color:var(--muted);margin:0}
@@ -82,19 +83,7 @@ fieldset{border:0;padding:0;margin:0;display:contents}
 .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .copied{font-size:.85rem;color:var(--tag);font-weight:700}
 
-.gear{margin-top:36px;background:var(--gearbg);border-top:4px solid var(--accent);padding:24px 22px 18px}
-.gear .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:700;color:var(--accent)}
-.gear h2{font-family:var(--display);font-size:1.35rem;margin:.2rem 0 6px}
-.gear>p{margin:0 0 18px;color:var(--muted);font-size:1rem;max-width:62ch}
-.gear ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
-.gear li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(42,36,28,.06)}
-.gear .ico{width:56px;height:56px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
-.gear .ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gear li strong{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.25}
-.gear li span{font-size:.92rem;color:var(--muted);flex:1}
-.gear a.buy{display:block;text-align:center;background:var(--buy);color:var(--buy-ink);font-weight:700;text-decoration:none;padding:10px 12px;border-radius:5px;font-size:.95rem}
-.gear a.buy:hover,.gear a.buy:focus-visible{filter:brightness(1.08);outline:none}
-.disc{font-size:.8rem;color:var(--muted);margin:14px 0 0}
+
 
 article{max-width:68ch;margin-top:40px}
 article h2{font-family:var(--display);font-size:1.5rem;margin:2.2rem 0 .6rem;text-wrap:balance}
@@ -130,6 +119,35 @@ footer a{color:var(--accent)}
 .quick table{background:var(--surface)}
 .quick caption{text-align:left;font-family:var(--display);font-weight:700;font-size:1.1rem;padding:0 0 8px}
 .quick .note{margin:0}
+
+/* Product recommendations: the money section */
+.toppick{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--surface);border:2px solid var(--buy);border-radius:8px;padding:16px 18px}
+.toppick .tp-art{width:72px;height:72px;border-radius:10px;background:var(--gearbg);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.toppick .tp-art svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toppick .lbl{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;color:var(--buy)}
+.toppick strong{display:block;font-family:var(--display);font-size:1.15rem;line-height:1.25;margin:2px 0}
+.toppick span{color:var(--muted);font-size:.94rem}
+.toppick .tp-txt{min-width:0}
+.toppick .tp-cta{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:190px}
+.toppick .more{text-align:center;font-size:.88rem;color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:640px){.toppick{grid-template-columns:auto 1fr}.toppick .tp-cta{grid-column:1/-1;min-width:0}}
+
+.gear{margin-top:36px;background:var(--gearbg);border-top:4px solid var(--buy);padding:26px 22px 20px;scroll-margin-top:16px}
+.gear .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:700;color:var(--buy)}
+.gear h2{font-family:var(--display);font-size:1.45rem;margin:.2rem 0 6px;text-wrap:balance}
+.gear>p{margin:0 0 18px;color:var(--muted);font-size:1rem;max-width:62ch}
+.gear ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gear .prod{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 0 16px;min-width:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 1px 3px rgba(42,36,28,.08)}
+.gear .prod.top{border:2px solid var(--buy)}
+.gear .art{display:flex;align-items:center;justify-content:center;height:128px;background:linear-gradient(160deg,var(--gearbg),var(--surface));color:var(--accent);border-bottom:1px solid var(--line)}
+.gear .art svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gear .badge{position:absolute;top:10px;left:10px;background:var(--buy);color:var(--buy-ink);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+.gear .prod strong{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.25;padding:0 16px}
+.gear .prod span{font-size:.92rem;color:var(--muted);flex:1;padding:0 16px}
+.gear .prod .buy{margin:4px 16px 0}
+a.buy{display:block;text-align:center;background:var(--buy);color:var(--buy-ink);font-weight:700;text-decoration:none;padding:11px 14px;border-radius:6px;font-size:.98rem}
+a.buy:hover,a.buy:focus-visible{filter:brightness(1.08);outline:2px solid var(--fg);outline-offset:2px}
+.disc{font-size:.8rem;color:var(--muted);margin:16px 0 0}
 
 </style>
 </head>
@@ -208,17 +226,23 @@ footer a{color:var(--accent)}
     </div>
   </aside>
 </section>
-<section class="gear" aria-label="Recommended gear">
+<aside class="toppick" aria-label="Recommended next step">
+  <div class="tp-art" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 5a3 3 0 016 0v13a5 5 0 11-6 0z"/><path d="M16 11v9"/></svg></div>
+  <div class="tp-txt"><div class="lbl">Next step for this job</div><strong>Leave-in dual-probe thermometer</strong><span>One probe in the flat, one for the pit. Lets you sleep during the overnight part of this timeline.</span></div>
+  <div class="tp-cta"><a class="buy" href="https://www.amazon.com/s?k=wireless+meat+thermometer+dual+probe&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a><a class="more" href="#gear">See all 4 picks ↓</a></div>
+</aside>
+
+<section class="gear" id="gear" aria-label="Recommended gear">
   <div class="eyebrow">Recommended gear</div>
   <h2>What makes the timeline hold</h2>
   <p>A brisket cook is mostly waiting. These make the waiting reliable.</p>
   <ul>
-<li><div class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 5a3 3 0 016 0v13a5 5 0 11-6 0z"/><path d="M16 11v9"/></svg></div><strong>Leave-in dual-probe thermometer</strong><span>One probe in the flat, one for the pit. Lets you sleep during the overnight part of this timeline.</span><a class="buy" href="https://www.amazon.com/s?k=wireless+meat+thermometer+dual+probe&tag=backfortytool-20" rel="sponsored nofollow" target="_blank">See it on Amazon →</a></li>
-<li><div class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 8h20v16H6z"/><path d="M6 12h20M10 8v16"/></svg></div><strong>Pink butcher paper, 18-inch roll</strong><span>The wrap that keeps bark. A roll lasts a season.</span><a class="buy" href="https://www.amazon.com/s?k=pink+butcher+paper+18+inch&tag=backfortytool-20" rel="sponsored nofollow" target="_blank">See it on Amazon →</a></li>
-<li><div class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 12h22v14H5z"/><path d="M5 17h22"/><path d="M9 12V9h14v3"/><path d="M14 20h4"/></svg></div><strong>Insulated cooler for the rest</strong><span>Any good cooler works as a holding box. Wrap the brisket, stuff with towels, close the lid.</span><a class="buy" href="https://www.amazon.com/s?k=cooler+for+resting+brisket&tag=backfortytool-20" rel="sponsored nofollow" target="_blank">See it on Amazon →</a></li>
-<li><div class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 5a3 3 0 016 0v13a5 5 0 11-6 0z"/><path d="M16 11v9"/></svg></div><strong>Instant-read thermometer</strong><span>For the probe test at the end. Feel is the answer, but you need to know when to start feeling.</span><a class="buy" href="https://www.amazon.com/s?k=instant+read+meat+thermometer&tag=backfortytool-20" rel="sponsored nofollow" target="_blank">See it on Amazon →</a></li>
+<li class="prod top"><a class="art" href="https://www.amazon.com/s?k=wireless+meat+thermometer+dual+probe&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M13 5a3 3 0 016 0v13a5 5 0 11-6 0z"/><path d="M16 11v9"/></svg></a><div class="badge">Our top pick</div><strong>Leave-in dual-probe thermometer</strong><span>One probe in the flat, one for the pit. Lets you sleep during the overnight part of this timeline.</span><a class="buy" href="https://www.amazon.com/s?k=wireless+meat+thermometer+dual+probe&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=pink+butcher+paper+18+inch&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M6 8h20v16H6z"/><path d="M6 12h20M10 8v16"/></svg></a><strong>Pink butcher paper, 18-inch roll</strong><span>The wrap that keeps bark. A roll lasts a season.</span><a class="buy" href="https://www.amazon.com/s?k=pink+butcher+paper+18+inch&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=cooler+for+resting+brisket&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M5 12h22v14H5z"/><path d="M5 17h22"/><path d="M9 12V9h14v3"/><path d="M14 20h4"/></svg></a><strong>Insulated cooler for the rest</strong><span>Any good cooler works as a holding box. Wrap the brisket, stuff with towels, close the lid.</span><a class="buy" href="https://www.amazon.com/s?k=cooler+for+resting+brisket&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=instant+read+meat+thermometer&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M13 5a3 3 0 016 0v13a5 5 0 11-6 0z"/><path d="M16 11v9"/></svg></a><strong>Instant-read thermometer</strong><span>For the probe test at the end. Feel is the answer, but you need to know when to start feeling.</span><a class="buy" href="https://www.amazon.com/s?k=instant+read+meat+thermometer&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
   </ul>
-  <p class="disc">As an Amazon Associate, Back Forty Tools earns from qualifying purchases. Links above are affiliate links; buying through them costs you nothing extra and keeps the calculators free.</p>
+  <p class="disc">As an Amazon Associate, Back Forty Tools earns from qualifying purchases. Buying through these links costs you nothing extra and keeps the calculators free.</p>
 </section>
 <article>
   <h2>How the planner works</h2>

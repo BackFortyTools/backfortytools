@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back Forty Tools: Free Calculators for the Farm, Barn and Woods</title>
-<meta name="description" content="Plain-spoken calculators for people who keep animals, heat with wood, hunt and smoke meat. Winter hay, deer meat yield, chicken costs, firewood cords and brisket timing. No sign-up, no app.">
+<title>Back Forty Tools: Free Farm, Livestock and Homestead Calculators</title>
+<meta name="description" content="Free calculators for the farm, barn and woods: deer meat yield, winter hay, cattle per acre, fencing, firewood, half a cow, brisket timing and more. No sign-up.">
 <link rel="canonical" href="https://backfortytools.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Back Forty Tools">
-<meta property="og:description" content="Plain-spoken calculators for people who keep animals, heat with wood, hunt and smoke meat. Winter hay, deer meat yield, chicken costs, firewood cords and brisket timing. No sign-up, no app.">
+<meta property="og:description" content="Free calculators for the farm, barn and woods: deer meat yield, winter hay, cattle per acre, fencing, firewood, half a cow, brisket timing and more. No sign-up.">
 <meta property="og:url" content="https://backfortytools.com/">
 <meta property="og:site_name" content="Back Forty Tools">
 <meta name='impact-site-verification' value='7f219c73-b5ef-4933-9e98-e80d3054c940'>
@@ -32,15 +32,16 @@
   --gearbg:#efe4cf;      /* feed-sack tan */
   --buy:#c8731d;         /* saddle orange */
   --buy-ink:#fff8e8;
+  --hero-sky:#e9efe2;--hero-sky2:#f4ead2;--hero-ink:#1f2a1c;--hero-sun:#e7b24a;--hill1:#8fae6b;--hill2:#2f5d3a;--barn:#9b3a26;--barn-door:#5a2316;--bale:#d9b25c;--fence:#6d5130;
   --display:"Bitter",Georgia,"Times New Roman",serif;
   --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#1c1915;--surface:#262119;--fg:#efe7d8;--muted:#b3a68f;--line:#443b2e;
-  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;color-scheme:dark}}
+  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;--hero-sky:#1d2a2a;--hero-sky2:#2a2618;--hero-ink:#efe7d8;--hero-sun:#e8c46a;--hill1:#3c5a33;--hill2:#22402a;--barn:#8a3a28;--barn-door:#3e1a10;--bale:#b08a3e;--fence:#8a6b45;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#1c1915;--surface:#262119;--fg:#efe7d8;--muted:#b3a68f;--line:#443b2e;
-  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;color-scheme:dark}
+  --accent:#d9b25c;--accent-ink:#1c1915;--tag:#7fbf8c;--tag-ink:#13201a;--gearbg:#2d2619;--buy:#e08a35;--buy-ink:#1c1915;--hero-sky:#1d2a2a;--hero-sky2:#2a2618;--hero-ink:#efe7d8;--hero-sun:#e8c46a;--hill1:#3c5a33;--hill2:#22402a;--barn:#8a3a28;--barn-door:#3e1a10;--bale:#b08a3e;--fence:#8a6b45;color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -69,7 +70,7 @@ fieldset{border:0;padding:0;margin:0;display:contents}
 .tag{background:var(--tag);color:var(--tag-ink);padding:18px 20px;position:relative}
 .tag::before{content:"";position:absolute;top:10px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--tag-ink);opacity:.6}
 .tag .lbl{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;opacity:.85}
-.tag .big{font-family:var(--display);font-size:clamp(2rem,6vw,2.8rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tag .big{font-family:var(--display);font-size:clamp(2.4rem,7vw,3.4rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .tag .sub{font-size:.95rem;opacity:.9}
 .rows{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);row-gap:8px;column-gap:16px;font-variant-numeric:tabular-nums;padding:4px 2px}
 .rows dt{color:var(--muted);margin:0}
@@ -82,19 +83,7 @@ fieldset{border:0;padding:0;margin:0;display:contents}
 .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .copied{font-size:.85rem;color:var(--tag);font-weight:700}
 
-.gear{margin-top:36px;background:var(--gearbg);border-top:4px solid var(--accent);padding:24px 22px 18px}
-.gear .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:700;color:var(--accent)}
-.gear h2{font-family:var(--display);font-size:1.35rem;margin:.2rem 0 6px}
-.gear>p{margin:0 0 18px;color:var(--muted);font-size:1rem;max-width:62ch}
-.gear ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
-.gear li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(42,36,28,.06)}
-.gear .ico{width:56px;height:56px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
-.gear .ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gear li strong{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.25}
-.gear li span{font-size:.92rem;color:var(--muted);flex:1}
-.gear a.buy{display:block;text-align:center;background:var(--buy);color:var(--buy-ink);font-weight:700;text-decoration:none;padding:10px 12px;border-radius:5px;font-size:.95rem}
-.gear a.buy:hover,.gear a.buy:focus-visible{filter:brightness(1.08);outline:none}
-.disc{font-size:.8rem;color:var(--muted);margin:14px 0 0}
+
 
 article{max-width:68ch;margin-top:40px}
 article h2{font-family:var(--display);font-size:1.5rem;margin:2.2rem 0 .6rem;text-wrap:balance}
@@ -131,41 +120,118 @@ footer a{color:var(--accent)}
 .quick caption{text-align:left;font-family:var(--display);font-weight:700;font-size:1.1rem;padding:0 0 8px}
 .quick .note{margin:0}
 
+/* Product recommendations: the money section */
+.toppick{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--surface);border:2px solid var(--buy);border-radius:8px;padding:16px 18px}
+.toppick .tp-art{width:72px;height:72px;border-radius:10px;background:var(--gearbg);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.toppick .tp-art svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toppick .lbl{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;color:var(--buy)}
+.toppick strong{display:block;font-family:var(--display);font-size:1.15rem;line-height:1.25;margin:2px 0}
+.toppick span{color:var(--muted);font-size:.94rem}
+.toppick .tp-txt{min-width:0}
+.toppick .tp-cta{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:190px}
+.toppick .more{text-align:center;font-size:.88rem;color:var(--accent);font-weight:700;text-decoration:none}
+@media (max-width:640px){.toppick{grid-template-columns:auto 1fr}.toppick .tp-cta{grid-column:1/-1;min-width:0}}
+
+.gear{margin-top:36px;background:var(--gearbg);border-top:4px solid var(--buy);padding:26px 22px 20px;scroll-margin-top:16px}
+.gear .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:700;color:var(--buy)}
+.gear h2{font-family:var(--display);font-size:1.45rem;margin:.2rem 0 6px;text-wrap:balance}
+.gear>p{margin:0 0 18px;color:var(--muted);font-size:1rem;max-width:62ch}
+.gear ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gear .prod{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 0 16px;min-width:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 1px 3px rgba(42,36,28,.08)}
+.gear .prod.top{border:2px solid var(--buy)}
+.gear .art{display:flex;align-items:center;justify-content:center;height:128px;background:linear-gradient(160deg,var(--gearbg),var(--surface));color:var(--accent);border-bottom:1px solid var(--line)}
+.gear .art svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gear .badge{position:absolute;top:10px;left:10px;background:var(--buy);color:var(--buy-ink);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+.gear .prod strong{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.25;padding:0 16px}
+.gear .prod span{font-size:.92rem;color:var(--muted);flex:1;padding:0 16px}
+.gear .prod .buy{margin:4px 16px 0}
+a.buy{display:block;text-align:center;background:var(--buy);color:var(--buy-ink);font-weight:700;text-decoration:none;padding:11px 14px;border-radius:6px;font-size:.98rem}
+a.buy:hover,a.buy:focus-visible{filter:brightness(1.08);outline:2px solid var(--fg);outline-offset:2px}
+.disc{font-size:.8rem;color:var(--muted);margin:16px 0 0}
+
 </style>
 </head>
 <body>
 <style>
-.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:.02em}
-.tools{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.hero{position:relative;padding:36px 24px 0;margin:20px 0 0;border-radius:10px;background:linear-gradient(180deg,var(--hero-sky) 0%,var(--hero-sky2) 75%);overflow:hidden}
+.hero-in{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;color:var(--hero-ink)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.03;margin:.5rem 0 .6rem;color:var(--hero-ink);text-wrap:balance;max-width:16ch}
+.hero .lede{max-width:52ch;margin:0;color:var(--hero-ink);opacity:.85;font-size:1.1rem}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.hero .cta a{font-weight:700;text-decoration:none;padding:11px 16px;border-radius:6px}
+.hero .cta .p{background:var(--tag);color:var(--tag-ink)}
+.hero .cta .s{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.hero svg.land{display:block;width:100%;height:auto;margin-top:18px}
+.home h2{font-family:var(--display);font-size:1.4rem;margin:2.2rem 0 .9rem}
+.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feat li{min-width:0}
+.feat a{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--tag);color:var(--tag-ink);text-decoration:none;padding:20px;border-radius:8px;height:100%}
+.feat a:hover,.feat a:focus-visible{filter:brightness(1.07);outline:2px solid var(--fg);outline-offset:2px}
+.feat .ic{width:68px;height:68px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.feat .ic svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feat strong{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.2}
+.feat span{font-size:.95rem;opacity:.88}
+.tools{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tools li{min-width:0}
-.tools a{display:block;background:var(--surface);border:1px solid var(--line);padding:18px;color:inherit;text-decoration:none;height:100%}
-.tools a:hover,.tools a:focus-visible{border-color:var(--accent);outline:none}
-.tools .cat{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;color:var(--tag)}
-.tools strong{display:block;font-family:var(--display);font-size:1.15rem;margin:.2rem 0 .3rem}
-.tools span{color:var(--muted);font-size:.95rem}
-.home h2{font-family:var(--display);font-size:1.3rem;margin:2rem 0 .8rem}
+.tools a{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;color:inherit;text-decoration:none;height:100%}
+.tools a:hover,.tools a:focus-visible{border-color:var(--tag);outline:none}
+.tools .ic{flex:0 0 48px;height:48px;border-radius:8px;background:var(--gearbg);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.tools .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools .cat{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;font-weight:700;color:var(--tag)}
+.tools strong{display:block;font-family:var(--display);font-size:1.08rem;margin:.1rem 0 .25rem}
+.tools span{color:var(--muted);font-size:.92rem}
+.home .gear{margin-top:2.4rem}
 .about{max-width:65ch;margin-top:2.5rem}
 .about p{margin:0 0 1rem}
 </style>
 <div class="wrap home">
-<header>
+<section class="hero"><div class="hero-in">
   <div class="brand">Back Forty Tools</div>
   <h1>Calculators for the farm, the barn and the woods</h1>
-  <p class="lede">The arithmetic extension agents teach, done for you. Enter what you've got, get a number you can act on. No sign-up, no app, nothing to download.</p>
-</header>
-<h2>Livestock</h2>
-<ul class="tools"><li><a href="/winter-hay-calculator/"><div class="cat">Hay & forage</div><strong>Winter Hay Calculator</strong><span>Pounds, tons, bales and cost for horses, cattle, goats and sheep, with feeder and storage waste built in.</span></a></li><li><a href="/pasture-stocking-rate-calculator/"><div class="cat">Pasture</div><strong>Pasture Stocking Rate Calculator</strong><span>How many cows, horses, goats or sheep your acres can carry, and the hay gap when they can't.</span></a></li><li><a href="/fence-calculator/"><div class="cat">Fencing</div><strong>Farm Fence Calculator</strong><span>Posts, wire, brace rails, gates and a materials cost from length or acres.</span></a></li></ul>
+  <p class="lede">Hay, fencing, firewood, venison, beef and more. Enter what you've got, get a number you can act on. Free, no sign-up.</p>
+  <div class="cta"><a class="p" href="/deer-meat-yield-calculator/">Deer meat calculator</a><a class="s" href="#all">All 10 calculators</a></div>
+</div><svg class="land" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="980" cy="70" r="46" fill="var(--hero-sun)"/>
+<path d="M0 150 C180 95 330 120 470 135 C640 155 760 90 930 105 C1060 115 1140 130 1200 120 V220 H0Z" fill="var(--hill1)"/>
+<path d="M0 185 C200 150 380 170 560 175 C760 182 900 150 1200 165 V220 H0Z" fill="var(--hill2)"/>
+<g transform="translate(250 112)"><path d="M0 46 V20 L24 0 L48 20 V46Z" fill="var(--barn)"/><path d="M18 46 V30 H30 V46" fill="var(--barn-door)"/><path d="M-3 21 L24 -3 L51 21" fill="none" stroke="var(--barn-door)" stroke-width="3"/></g>
+<g transform="translate(320 120)"><rect x="0" y="0" width="12" height="38" rx="2" fill="var(--barn-door)"/><path d="M-2 0 a8 8 0 0 1 16 0" fill="var(--barn-door)"/></g>
+<g fill="var(--bale)"><circle cx="700" cy="158" r="13"/><circle cx="732" cy="160" r="13"/><circle cx="716" cy="140" r="13"/></g>
+<path d="M0 205 H1200" stroke="var(--fence)" stroke-width="3"/><g stroke="var(--fence)" stroke-width="4"><path d="M40 192 V214"/><path d="M130 192 V214"/><path d="M220 192 V214"/><path d="M310 192 V214"/><path d="M400 192 V214"/><path d="M490 192 V214"/><path d="M580 192 V214"/><path d="M670 192 V214"/><path d="M760 192 V214"/><path d="M850 192 V214"/><path d="M940 192 V214"/><path d="M1030 192 V214"/><path d="M1120 192 V214"/></g>
+</svg></section>
+<h2>Most used right now</h2>
+<ul class="feat"><li><a href="/deer-meat-yield-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 4v5l-3 3M11 9l3-3M21 4v5l3 3M21 9l-3-3"/><path d="M10 13h12l-2 9-4 4-4-4z"/></svg></div><div><strong>How much meat from a deer?</strong><span>Pounds of venison by weight, cut by cut, plus a yield chart.</span></div></a></li><li><a href="/winter-hay-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="20" r="6"/><circle cx="21" cy="20" r="6"/><circle cx="16" cy="11" r="6"/></svg></div><div><strong>How much hay for winter?</strong><span>Bales, tons and cost for horses, cattle, goats and sheep.</span></div></a></li></ul>
+<div id="all"></div>
+<h2>Livestock & pasture</h2>
+<ul class="tools"><li><a href="/winter-hay-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="20" r="6"/><circle cx="21" cy="20" r="6"/><circle cx="16" cy="11" r="6"/></svg></div><div><div class="cat">Hay</div><strong>Winter Hay Calculator</strong><span>Pounds, tons, bales and cost, with feeder and storage waste built in.</span></div></a></li><li><a href="/pasture-stocking-rate-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 20h18l2-6H9z"/><path d="M8 20v5M22 20v5"/><path d="M26 14l3-3"/><path d="M4 28h24"/></svg></div><div><div class="cat">Pasture</div><strong>Cattle Per Acre Calculator</strong><span>How many cows, horses, goats or sheep your acres can carry.</span></div></a></li><li><a href="/fence-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 6v22M16 6v22M26 6v22"/><path d="M4 12h24M4 20h24"/></svg></div><div><div class="cat">Fencing</div><strong>Fencing Calculator</strong><span>Posts, wire, brace rails, gates and a materials cost.</span></div></a></li></ul>
 <h2>Poultry</h2>
-<ul class="tools"><li><a href="/chicken-cost-calculator/"><div class="cat">Costs</div><strong>Backyard Chicken Cost Calculator</strong><span>What a flock really costs per month and per dozen eggs, and when the coop pays for itself.</span></a></li><li><a href="/chicken-coop-size-calculator/"><div class="cat">Housing</div><strong>Chicken Coop Size Calculator</strong><span>Coop floor, run, roost length, nest boxes and ventilation for your flock.</span></a></li></ul>
-<h2>Hunting & butchering</h2>
-<ul class="tools"><li><a href="/deer-meat-yield-calculator/"><div class="cat">Deer</div><strong>Deer Meat Yield Calculator</strong><span>Live or field-dressed weight in, pounds of boneless venison and freezer space out, cut by cut.</span></a></li><li><a href="/beef-yield-calculator/"><div class="cat">Beef</div><strong>Half a Cow Calculator</strong><span>Hanging weight to take-home pounds for a whole, half or quarter beef, with the real cost per pound.</span></a></li><li><a href="/brisket-smoking-time-calculator/"><div class="cat">Smoking</div><strong>Brisket Smoking Time Calculator</strong><span>Tell it when you want to eat; it tells you when to light the smoker, wrap, pull and rest.</span></a></li></ul>
+<ul class="tools"><li><a href="/chicken-cost-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="18" rx="7" ry="9"/><path d="M13 12h6"/></svg></div><div><div class="cat">Costs</div><strong>Backyard Chicken Cost Calculator</strong><span>Cost per dozen eggs and when the coop pays for itself.</span></div></a></li><li><a href="/chicken-coop-size-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 15l11-9 11 9"/><path d="M8 13v13h16V13"/><path d="M14 26v-6h4v6"/></svg></div><div><div class="cat">Housing</div><strong>Chicken Coop Size Calculator</strong><span>Coop floor, run, roost length, nest boxes and ventilation.</span></div></a></li></ul>
+<h2>Hunting, butchering & smoking</h2>
+<ul class="tools"><li><a href="/deer-meat-yield-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 4v5l-3 3M11 9l3-3M21 4v5l3 3M21 9l-3-3"/><path d="M10 13h12l-2 9-4 4-4-4z"/></svg></div><div><div class="cat">Deer</div><strong>Deer Meat Yield Calculator</strong><span>Pounds of boneless venison and freezer space, cut by cut.</span></div></a></li><li><a href="/beef-yield-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10l4-3h12l4 3-2 12-8 4-8-4z"/><path d="M12 15h1M19 15h1"/></svg></div><div><div class="cat">Beef</div><strong>Half a Cow Calculator</strong><span>Take-home beef from a whole, half or quarter, and the real cost per pound.</span></div></a></li><li><a href="/brisket-smoking-time-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="9"/><path d="M16 13v5l3 3"/><path d="M12 5c1 1 1 2 0 3M16 4c1 1 1 2 0 3M20 5c1 1 1 2 0 3"/></svg></div><div><div class="cat">Smoking</div><strong>Brisket Cooking Time Calculator</strong><span>Cook time and when to put it on for dinner.</span></div></a></li></ul>
 <h2>Home, heat & projects</h2>
-<ul class="tools"><li><a href="/firewood-calculator/"><div class="cat">Wood heat</div><strong>Firewood Calculator</strong><span>Cords for the season by house size, climate, stove and species. Stack-to-cord converter included.</span></a></li><li><a href="/gravel-dirt-concrete-calculator/"><div class="cat">Grading</div><strong>Gravel, Dirt & Concrete Calculator</strong><span>Yards, tons, bags and truckloads for driveways, pads, beds and slabs, with compaction built in.</span></a></li></ul>
+<ul class="tools"><li><a href="/firewood-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 24l22-6M5 18l22 6"/><path d="M16 4c4 4 4 8 0 11-4-3-4-7 0-11z"/></svg></div><div><div class="cat">Wood heat</div><strong>Firewood Calculator</strong><span>Cords for the season by house size, climate, stove and species.</span></div></a></li><li><a href="/gravel-dirt-concrete-calculator/"><div class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 26l8-12 6 6 4-4 6 10z"/><circle cx="22" cy="8" r="2"/></svg></div><div><div class="cat">Grading</div><strong>Gravel, Dirt & Concrete Calculator</strong><span>Yards, tons, bags and truckloads with compaction built in.</span></div></a></li></ul>
 
+<section class="gear" id="gear" aria-label="Recommended gear">
+  <div class="eyebrow">Recommended gear</div>
+  <h2>Gear we actually recommend</h2>
+  <p>The one fix from each calculator that saves the most money or work. Each ties back to a number you can check on its page.</p>
+  <ul>
+<li class="prod top"><a class="art" href="https://www.amazon.com/s?k=meat+grinder+electric+1%2F2+hp&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M6 12h14v10H6z"/><path d="M20 15h6l2 3-2 3h-6"/><path d="M9 12V7h8v5"/><circle cx="10" cy="17" r="1.5"/></svg></a><div class="badge">Our top pick</div><strong>Electric meat grinder, ½ HP or larger</strong><span>The single purchase that turns one deer into a full freezer of burger, sausage and jerky. Pays for itself the second season.</span><a class="buy" href="https://www.amazon.com/s?k=meat+grinder+electric+1%2F2+hp&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=hay+feeder&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M4 10h24l-3 14H7z"/><path d="M10 10V6h12v4"/><path d="M8 17h16"/></svg></a><strong>Slow-feed hay net or basket feeder</strong><span>Drops ground waste from 13% to about 3%. On two horses that's roughly 20 bales a winter.</span><a class="buy" href="https://www.amazon.com/s?k=hay+feeder&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=7+cu+ft+chest+freezer&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M6 8h20v18H6z"/><path d="M6 14h20"/><path d="M11 18v4"/></svg></a><strong>Chest freezer, 7 cu ft</strong><span>Exactly the size a half fits in. Cheaper to run than an upright and holds cold longer in an outage.</span><a class="buy" href="https://www.amazon.com/s?k=7+cu+ft+chest+freezer&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=firewood+moisture+meter&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M10 4h12v16H10z"/><path d="M14 20v8M18 20v8"/><path d="M13 9h6M13 13h6"/></svg></a><strong>Moisture meter</strong><span>$20 settles every argument with a wood seller and tells you which stack is ready to burn.</span><a class="buy" href="https://www.amazon.com/s?k=firewood+moisture+meter&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=t+post+driver&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M11 4h10v10H11z"/><path d="M14 14v12M18 14v12"/><path d="M16 4V2"/></svg></a><strong>Post driver or post pounder</strong><span>Drives a T-post in under a minute. Rent a gas one for a long run.</span><a class="buy" href="https://www.amazon.com/s?k=t+post+driver&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=treadle+chicken+feeder&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M4 10h24l-3 14H7z"/><path d="M10 10V6h12v4"/><path d="M8 17h16"/></svg></a><strong>Treadle or no-waste feeder</strong><span>Stops the 20% that gets raked onto the ground and feeds the rats. Biggest single saving on this page.</span><a class="buy" href="https://www.amazon.com/s?k=treadle+chicken+feeder&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=wireless+meat+thermometer+dual+probe&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M13 5a3 3 0 016 0v13a5 5 0 11-6 0z"/><path d="M16 11v9"/></svg></a><strong>Leave-in dual-probe thermometer</strong><span>One probe in the flat, one for the pit. Lets you sleep during the overnight part of this timeline.</span><a class="buy" href="https://www.amazon.com/s?k=wireless+meat+thermometer+dual+probe&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+<li class="prod"><a class="art" href="https://www.amazon.com/s?k=plate+compactor&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32"><path d="M6 22h20v4H6z"/><path d="M10 22V12h12v10"/><path d="M16 12V6h6"/></svg></a><strong>Plate compactor (rent or buy)</strong><span>Gravel that isn't compacted is gravel you'll re-order next year. A rental runs $70 a day.</span><a class="buy" href="https://www.amazon.com/s?k=plate+compactor&tag=backfortytool-20" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></li>
+  </ul>
+  <p class="disc">As an Amazon Associate, Back Forty Tools earns from qualifying purchases. Buying through these links costs you nothing extra and keeps the calculators free.</p>
+</section>
 <section class="about">
   <h2>Why this site exists</h2>
-  <p>Most of these answers are buried in university extension PDFs or scattered across forum threads. The math is simple, but you have to find the right numbers for waste, intake and yield before you can use it. We pulled those numbers from the extension research, built the calculators, and put them on one fast page each.</p>
-  <p>Some pages link to gear that fixes the problem the calculator just showed you. Those are affiliate links and may earn us a small commission. It is how the site stays free.</p>
+  <p>Most of these answers are buried in university extension PDFs or scattered across forum threads. The math is simple once you have the right numbers for waste, intake and yield. We pulled those numbers from the extension research, built the calculators, and put them on one fast page each.</p>
+  <p>Each page recommends the gear that fixes the problem its calculator just showed you. Those are Amazon affiliate links, and they are how the site stays free.</p>
 </section>
 <footer>Back Forty Tools · Northwest Georgia · Estimates only; your animals, your weather and your wood will vary.</footer>
 </div>
